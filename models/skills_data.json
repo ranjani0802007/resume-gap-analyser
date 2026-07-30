@@ -1,0 +1,38 @@
+{
+  "technical_skills": {
+    "programming_languages": ["Python", "Java", "JavaScript", "C++", "C#", "Ruby", "PHP", "Swift", "Kotlin", "Go", "Rust", "TypeScript"],
+    "frameworks": ["Django", "Flask", "React", "Angular", "Vue.js", "Spring", "Node.js", "Express", "TensorFlow", "PyTorch"],
+    "databases": ["MySQL", "PostgreSQL", "MongoDB", "Oracle", "SQLite", "Redis", "Cassandra"],
+    "tools": ["Git", "Docker", "Kubernetes", "Jenkins", "AWS", "Azure", "GCP", "JIRA"]
+  },
+  "soft_skills": [
+    "Communication", "Leadership", "Teamwork", "Problem Solving", 
+    "Time Management", "Critical Thinking", "Adaptability", "Creativity"
+  ],
+  "courses": {
+    "programming": [
+      {"name": "Complete Python Bootcamp", "platform": "Udemy", "url": "https://www.udemy.com/course/complete-python-bootcamp/"},
+      {"name": "Java Programming Masterclass", "platform": "Udemy", "url": "https://www.udemy.com/course/java-the-complete-java-developer-course/"}
+    ],
+    "data_science": [
+      {"name": "Machine Learning A-Z", "platform": "Udemy", "url": "https://www.udemy.com/course/machinelearning/"},
+      {"name": "Data Science and Machine Learning Bootcamp", "platform": "Udemy", "url": "https://www.udemy.com/course/python-for-data-science-and-machine-learning-bootcamp/"}
+    ],
+    "web_development": [
+      {"name": "The Complete Web Developer Bootcamp", "platform": "Udemy", "url": "https://www.udemy.com/course/the-complete-web-developer-bootcamp/"},
+      {"name": "React - The Complete Guide", "platform": "Udemy", "url": "https://www.udemy.com/course/react-the-complete-guide-incl-redux/"}
+    ]
+  },
+  "youtube_resources": {
+    "resume_tips": [
+      {"title": "How to Write a Resume", "url": "https://www.youtube.com/watch?v=2xUeFyO3LfE"},
+      {"title": "Resume Writing Tips 2024", "url": "https://www.youtube.com/watch?v=4j8BQxJhX0M"},
+      {"title": "ATS Resume Tips", "url": "https://www.youtube.com/watch?v=QhQk4zP3mPM"}
+    ],
+    "skill_development": [
+      {"title": "Python Tutorial for Beginners", "url": "https://www.youtube.com/watch?v=rfscVS0vtbw"},
+      {"title": "Data Science Full Course", "url": "https://www.youtube.com/watch?v=ua-CiDNNj30"},
+      {"title": "Web Development Full Course", "url": "https://www.youtube.com/watch?v=Q33KBiDriJY"}
+    ]
+  }
+}

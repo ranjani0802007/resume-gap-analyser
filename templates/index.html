@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Gap Analyzer - Analyze Your Resume</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <!-- Custom JavaScript (deferred for performance) -->
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <i class="fas fa-file-alt"></i>
+                Resume Gap Analyzer
+            </a>
+            <div class="navbar-menu">
+                <a href="/" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="#" onclick="showNotification('About section coming soon!', 'info')"><i class="fas fa-info-circle"></i> About</a>
+                <a href="#" onclick="showNotification('Contact feature coming soon!', 'info')"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Main Card -->
+        <div class="main-card">
+            <!-- Header Section -->
+            <div class="header">
+                <h1>
+                    <i class="fas fa-chart-line"></i>
+                    Resume Gap Analyzer
+                </h1>
+                <p>Upload your resume to get personalized analysis, skill recommendations, and career insights</p>
+            </div>
+            
+            <!-- Upload Form -->
+            <form id="uploadForm" enctype="multipart/form-data">
+                <!-- Upload Area -->
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Drag & Drop your resume here</h3>
+                    <p>or click to browse from your computer</p>
+                    <input type="file" id="fileInput" name="resume" accept=".pdf,.docx,.doc,.txt" style="display: none;">
+                    <button type="button" class="btn btn-primary" onclick="document.getElementById('fileInput').click();">
+                        <i class="fas fa-folder-open"></i> Choose File
+                    </button>
+                    <p class="mt-3 text-muted">
+                        <small>Supported formats: PDF, DOC, DOCX, TXT (Max size: 16MB)</small>
+                    </p>
+                </div>
+                
+                <!-- File Information Display -->
+                <div class="file-info" id="fileInfo">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fas" id="fileIcon"></i>
+                        <div>
+                            <div class="file-name" id="fileName"></div>
+                            <small class="text-muted" id="fileSize"></small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-clear" onclick="clearFile()" title="Remove file">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <!-- Target Role Selector -->
+                <div class="role-selector">
+                    <label for="targetRole" class="form-label">
+                        <i class="fas fa-briefcase"></i> Target Job Role:
+                    </label>
+                    <select id="targetRole" name="target_role" class="form-select">
+                        <option value="Software Engineer">💻 Software Engineer</option>
+                        <option value="Data Scientist">📊 Data Scientist</option>
+                        <option value="Web Developer">🌐 Web Developer</option>
+                    </select>
+                    <small class="text-muted" id="roleInfo">Design, develop, and maintain software applications</small>
+                </div>
+                
+                <!-- Analyze Button -->
+                <button type="submit" class="btn-analyze" id="analyzeBtn" disabled>
+                    <i class="fas fa-search"></i> Analyze Resume
+                </button>
+            </form>
+            
+            <!-- Loading Indicator -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p><i class="fas fa-cog fa-spin"></i> Analyzing your resume...</p>
+                <p class="text-muted"><small>This may take a few moments</small></p>
+            </div>
+            
+            <!-- Keyboard Shortcuts Info -->
+            <div class="text-center mt-3">
+                <small class="text-muted">
+                    <i class="fas fa-keyboard"></i> Keyboard shortcuts: 
+                    <span class="badge bg-light text-dark">Ctrl+O</span> to open file, 
+                    <span class="badge bg-light text-dark">Ctrl+Enter</span> to analyze
+                </small>
+            </div>
+            
+            <!-- Features Section -->
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-clock"></i>
+                    <h4>Gap Analysis</h4>
+                    <p>Identify employment gaps and get personalized suggestions to explain or avoid them</p>
+                    <small class="text-muted">Analyzes graduation to first job timeline</small>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-code"></i>
+                    <h4>Skill Assessment</h4>
+                    <p>Evaluate your skills against industry standards and identify areas for improvement</p>
+                    <small class="text-muted">NLP-powered skill extraction</small>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Course Recommendations</h4>
+                    <p>Get personalized learning suggestions based on your skill gaps</p>
+                    <small class="text-muted">Curated from top platforms</small>
+                </div>
+                
+                <div class="feature">
+                    <i class="fab fa-youtube"></i>
+                    <h4>Video Tutorials</h4>
+                    <p>Watch curated YouTube content to improve your skills and resume</p>
+                    <small class="text-muted">Hand-picked learning resources</small>
+                </div>
+            </div>
+            
+            <!-- Statistics Section -->
+            <div class="row mt-5 text-center">
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="p-3">
+                        <h3 class="text-primary">100+</h3>
+                        <small>Skills Analyzed</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="p-3">
+                        <h3 class="text-primary">50+</h3>
+                        <small>Course Recommendations</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="p-3">
+                        <h3 class="text-primary">30+</h3>
+                        <small>Video Tutorials</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="p-3">
+                        <h3 class="text-primary">5</h3>
+                        <small>Job Roles</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="text-center text-white py-4">
+            <p>&copy; 2024 Resume Gap Analyzer. All rights reserved.</p>
+            <p>
+                <small>
+                    <i class="fas fa-heart text-danger"></i> 
+                    Built with Flask and NLP
+                </small>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
